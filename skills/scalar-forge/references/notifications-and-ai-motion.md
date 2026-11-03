@@ -8,12 +8,14 @@ settled on, and the one sanctioned AI animation. Source of truth: Prism-v1 `docs
 
 > Landed in Prism-v1 PR #20 (`proto/notifications-center`). If `main` does not have `AiOutline` yet, the
 > PR is not merged: say so and build against the branch only if the user asks (SKILL.md Step 0).
+> The comet, glow and `Notification working` landed in PR #26 (`feat/ai-outline-beam`). If `main` still paints
+> `--ai-outline-fill`, that PR isn't merged yet.
 
 ## 1. Pick the component
 
 | Intent | Use | Not this |
 |---|---|---|
-| The bell in the Primary Menu | `Notification` (dot = unread, **no count**) | a numeric badge (AI-GUIDE §7) |
+| The bell in the Primary Menu | `Notification` (dot = unread, **no count**; `working` = AI outline orbits while a job runs) | a numeric badge (AI-GUIDE §7), or your own ring round the bell |
 | The panel under the bell, as shipped | `NotificationCenter` (gear swaps inbox ↔ settings, body max 480px) | a hand-built popover |
 | A panel with the **filters above the list** and a viewport-tall list | Compose it on the `NotificationCenter` surface classes (see the prototype's `NotificationsPanel.tsx`). This is a **proposed** pattern: Figma *Notification Panel* `1754:502` | changing `NotificationCenter` for one screen |
 | One notification in a list | Screen-local card from DS parts (`Icon`, `Typography`, `Chip`, `Spinner`, `Link`, `ButtonIcon`), as in `NotificationCard`. **Proposed**: Figma *Notification Item* `1751:267` | a new DS component without the rung-7 protocol |
@@ -29,7 +31,8 @@ settled on, and the one sanctioned AI animation. Source of truth: Prism-v1 `docs
 2. **Filters:** the four checkboxes from Figma 131:4940 (All Firms · All Companies · Only Current viewed company ·
    Only My changes). Scopes nest, so the widest ticked one applies. *Only My changes* keeps `actor.isYou`. System
    announcements always pass. Failing items are hidden, not deleted, and come back when the filters widen.
-3. **Bell:** the unread dot shows while any visible item is unread.
+3. **Bell:** the unread dot shows while any visible item is unread. While a visible AI job runs, the bell is
+   `working` (through `GlobalMenuOverrides.aiWorking`): the orbiting AI outline, and the name "…, AI working".
 4. **Delivery:** with the panel closed, a toast. With it open, the item lands on top with a *New* chip. The open
    panel hides the toast.
 5. **Closing the panel marks what was seen as read.** A running job stays live.
@@ -48,13 +51,16 @@ settled on, and the one sanctioned AI animation. Source of truth: Prism-v1 `docs
 </AiOutline>
 ```
 
-- 2px outline, `color.gradient.ai.{violet,blue,teal,pink}` (`--color-gradient-ai-*`). Figma: *Semantic: Color ›
+- 3px ring on its own `::before` layer over the host's edge (the border-beam technique), so **the card keeps
+  its own fill and border**: set them as usual. `color.gradient.ai.{violet,blue,teal,pink}` (`--color-gradient-ai-*`). Figma: *Semantic: Color ›
   Gradient/AI/\**. They share values with `bg.ai` and Global Search's Company, Measurement Date and Page
   primaries, but they are **not PRISM** (R11). Never paint the gradient from PRISM tokens.
-- `active` → the colours **orbit the outline once every 6s, linear, infinite**: a conic gradient whose
-  `@property --scalar-ai-outline-angle` turns 0° → 360°, so the colour follows the corners and the loop has no seam.
-  `active={false}` holds it still. `prefers-reduced-motion` stops it.
-- Don't set `background`/`border` on it. Change the inner fill with `--ai-outline-fill`. Radius defaults to `radius.m`.
+- `active` → a **comet** of the gradient (245°→355° of a masked conic) **orbits the edge once every 3s, linear,
+  infinite** (`@property --scalar-ai-outline-angle` 0° → 360°). `active={false}` and reduced motion show the whole
+  ring still. A matching glow (the comet blurred on `::after`, masked to outside the edge) travels with it
+  while active: an R9 exception. Leave about `space.m` of room round the host so it isn't clipped.
+- `--ai-outline-fill` is gone. The ring follows the host's radius (`radius.m` by default). Don't use the host's
+  `::before` for anything else. On the bell use `Notification working`, not an `AiOutline` wrapper.
 - Decorative: always pair it with words or a `Spinner` (R8). Remove it, or set `active={false}`, when the work ends.
 - Storybook: *Feedback › AiOutline* (with a browser motion check) and *Feedback › AiOutline spec*.
 - Figma: **AI Outline** (components file `Z4MtKOfkNEzhMYJzN1q3kR`, page 24, `1753:95`). It shows one frame of the orbit.
