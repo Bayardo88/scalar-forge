@@ -12,6 +12,8 @@ The archetype is only what goes in the **body slot**.
 
 ## `data-sheet`: a dense, read-only grid of figures
 
+> Any grid the user also edits is Data Entry Style: `<DataGrid entry>` + `ColumnHeader tone="subtle"` (AI-GUIDE R17, Storybook *Data › Data Entry Style*).
+
 The core Scalar screen: an income statement, a cap table summary, a waterfall.
 
 **Chrome:** company page (Tier 1 → Company info + Secondary Menu → Tertiary Menu with view tabs and tools)
