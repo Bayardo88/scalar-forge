@@ -159,6 +159,8 @@ active filters, `DataGrid` (every matching row, no pagination — R15; `maxHeigh
 
 ## `workboard`: work items, their steps and dates
 
+> **Built from the `workboard-v2` Figma file. Read [workboard.md](workboard.md) first; it overrides the layout below** (its Tier 2 tabs, Tier 3 saved view and view tools, and its 14 screens). The component list below still applies.
+
 Engagements moving through workflow steps, on a list, a calendar or a timeline.
 
 **Body:** a `DataGrid` of items with an `ActionPill` (+ `StepMenu`) and a
