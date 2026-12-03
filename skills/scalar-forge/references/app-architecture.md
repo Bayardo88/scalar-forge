@@ -24,7 +24,7 @@ apps/product/
       CompanyLayout.tsx      legacy company wrapper (header + Secondary + Tertiary + dock); existing screens only
       PageHeader.tsx         firm-level title + section tabs + actions
       Toolbar.tsx            Tier 3 right-hand tools: ToolbarAi · ToolbarCurrency · ToolbarTableTools · ToolbarKebab · ToolbarSave
-      WorkspaceDock.tsx      Notes / Sheets / Documents dock → WorkspaceDrawer
+      WorkspaceDock.tsx      Notes / Sheets / Documents dock → WorkspaceDrawer; resizable like the app's drawer (drag bar, pop-out, full screen, Alt shortcuts)
       overlays/              global menus: companies, date, search, notifications, user
     screens/
       p01-home/ … p16-firm-settings/   one folder per Figma page (37 screens, 103 frames)
@@ -83,6 +83,13 @@ keep working; don't migrate them unless asked.
 - `AppFrame.overlay` (and `CompanyLayout.overlay`) draws a screen-level modal,
   drawer or popover above the body.
 - `CompanyLayout.dockOpen="notes"` opens the Workspace Drawer on a tab.
+- **The dock is the app's draggable drawer, in tokens.** `WorkspaceDock` (used by `PageTemplate`
+  and `CompanyLayout`) resizes by dragging its top bar (double-click opens/shuts; the bar is a
+  focusable separator, ↑/↓ resize), pops out to its own window (Pop out / Pop in), has full
+  screen and minimise at the end of the tab strip, and answers Alt+↑ / Alt+↓ (or Alt+C) /
+  Alt+O. It publishes its height as `--app-draggable-drawer-height` on `:root`; content that
+  scrolls under a drawer adds `DrawerBottomSpacer`. Never hand-build a second drawer or restyle
+  it with raw values; pass `dockPanels` for tab content.
 
 ## Routes
 
