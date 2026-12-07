@@ -13,8 +13,8 @@ const STORYBOOK = 'https://scalar-ds-storybook.netlify.app';
 
 const isRepo = (d) => d && existsSync(join(d, 'AI-GUIDE.md')) && existsSync(join(d, 'apps/product'));
 const up = (d) => { while (d !== '/' && !isRepo(d)) d = dirname(d); return isRepo(d) ? d : null; };
-const root = process.env.PRISM_V1 || up(process.cwd()) || [join(homedir(), 'Documents/GitHub/Prism-v1')].find(isRepo);
-if (!root || !isRepo(root)) { console.error('Prism-v1 not found. cd into it, set PRISM_V1=/path/to/Prism-v1, or clone github.com/Bayardo88/Prism-v1.'); process.exit(2); }
+const root = process.env.PRISM_V1 || up(process.cwd()) || [join(homedir(), 'Documents/GitHub/scalartech-Prism-v1'), join(homedir(), 'Documents/GitHub/Prism-v1')].find(isRepo);
+if (!root || !isRepo(root)) { console.error('Prism-v1 not found. cd into it, set PRISM_V1=/path/to/Prism-v1, or clone github.com/scalartech/Prism-v1.'); process.exit(2); }
 
 const terms = process.argv.slice(2).map((t) => t.toLowerCase());
 if (!terms.length) { console.error('Usage: reuse-check.mjs <keyword> [keyword…]'); process.exit(2); }
@@ -119,6 +119,14 @@ if (existsSync(pagesDir)) {
   const rows = [];
   for (const f of readdirSync(pagesDir)) for (const [n, l] of lines(`docs/product/pages/${f}`)) if (hit(l) && /^(#|- |Components used)/.test(l)) rows.push(`${f}:${n} ${l.trim().slice(0, 180)}`);
   section('Page docs — existing behaviour & rules', rows);
+}
+
+// 6b. Backend docs (endpoints, engine rules, the write model)
+const backendDir = join(root, 'docs/backend');
+if (existsSync(backendDir)) {
+  const rows = [];
+  for (const f of readdirSync(backendDir).filter((x) => x.endsWith('.md'))) for (const [n, l] of lines(`docs/backend/${f}`)) if (hit(l) && /^(#|\||- |GET|PUT|POST|PATCH)/.test(l)) rows.push(`${f}:${n} ${l.trim().slice(0, 180)}`);
+  section('Backend docs (docs/backend) — endpoints, engine rules, the write model', rows);
 }
 
 // 7. Tokens

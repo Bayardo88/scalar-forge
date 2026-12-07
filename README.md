@@ -1,7 +1,7 @@
 # scalar-forge
 
 A Claude Code skill for building **real prototypes of the Scalar product** from the
-[Prism-v1](https://github.com/Bayardo88/Prism-v1) design system and product app. It
+[Prism-v1](https://github.com/scalartech/Prism-v1) design system and product app. It
 always builds on Prism-v1 `main` and uses the components the way their
 [Storybook](https://scalar-ds-storybook.netlify.app) stories do: tokens and coded
 components only, no hard-coded values, and no invented components or layouts unless
@@ -21,6 +21,7 @@ retired and removed from Prism-v1, and adds a reuse-first layer:
 | `references/screen-logic.md` | Screen brief, archetype→reference screen, state conventions, Figma grounding |
 | `references/app-architecture.md` | `apps/product` model: screen × state, `PageTemplate` chrome, routes, Table / DataGrid rules |
 | `references/screen-recipes.md` | Eight archetypes (incl. spreadsheet and workboard, with the Workboard Valuation modal), their stories and their traps |
+| `references/backend.md` | The backend layer: how a screen reads figures (`Value`s), saves (`useEditor` `onSave`, revisions, conflicts), what to run, and how to add a figure or a save without putting maths in a screen |
 | `references/figma-push.md` | Code → Figma by instancing published components, starting from Page Template · Body Slot |
 | `references/notifications-and-ai-motion.md` | Bell, Notification Center, the proposed filters-above-list panel and card, notification logic, `AiOutline` (the AI working animation) and motion on tokens |
 | `scripts/reuse-check.mjs` | "Does this already exist?" search across screens, Storybook stories, Storybook spec pages (MDX), components, PageTemplate / nav specs, docs, tokens and known gaps, with a warning when the checkout is behind `main` |
@@ -58,7 +59,7 @@ Pick up changes with `git pull` in the clone; the symlink makes them live.
 The skill builds inside the Prism-v1 repo, so clone it once:
 
 ```bash
-git clone https://github.com/Bayardo88/Prism-v1 ~/Documents/GitHub/Prism-v1 && (cd ~/Documents/GitHub/Prism-v1 && npm install)
+git clone https://github.com/scalartech/Prism-v1 ~/Documents/GitHub/scalartech-Prism-v1 && (cd ~/Documents/GitHub/scalartech-Prism-v1 && npm install)
 ```
 
 Set `PRISM_V1=/path/to/Prism-v1` if it lives elsewhere. Then start a new Claude Code
